@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>كرتي الإلكتروني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      :root {
+        --accent: #c59848; /* ذهبي */
+        --bg: #f4f5f7;
+        --card-bg: #ffffff;
+        --muted: #6b6b6b;
+        --radius: 16px;
+        --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.07),
+          0 20px 40px -20px rgba(0, 0, 0, 0.12);
+        font-family: "Tajawal", "Segoe UI", Tahoma, "Noto Naskh Arabic",
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #eef2f3, var(--bg));
+        padding: 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 900px;
+        background: linear-gradient(to bottom right, #ffffff, #f9f9f9);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        display: flex;
+        overflow: hidden;
+        direction: rtl;
+      }
+      .stripe {
+        width: 120px;
+        background: linear-gradient(160deg, #d4a95f, var(--accent));
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 20px 0;
+      }
+      .card-body {
+        flex: 1;
+        padding: 24px 32px;
+      }
+      .left {
+        width: 150px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .card-header {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .card-footer {
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+      }
+      .photo {
+        width: 130px;
+        height: 130px;
+        border-radius: 999px;
+        background: #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: #666;
+        border: 4px solid white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* يضمن تغطية الصورة للمساحة مع الحفاظ على نسبة الأبعاد */
+        border-radius: 999px; /* يجعل الصورة دائرية */
+      }
+      .content {
+        flex: 1;
+      }
+      h1 {
+        margin: 0;
+        font-size: 32px;
+        color: #222;
+      }
+      h2 {
+        margin: 6px 0 14px 0;
+        font-size: 16px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      p.bio {
+        margin: 0;
+        color: #555;
+      }
+      .contacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #111;
+        background: #f0f0f0;
+        font-weight: 600;
+        transition: all 0.2s ease-in-out;
+        border: none; /* remove default button border */
+        cursor: pointer; /* make clickable for button elements */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        background-color: var(--accent);
+        color: white;
+      }
+      .btn.whatsapp {
+        background: #eafaf0;
+        color: #116e3b;
+      }
+      .btn.call {
+        background: #f9f3e8;
+        color: #7a4a00;
+      }
+      .btn.whatsapp:hover {
+        background-color: #116e3b;
+        color: white;
+      }
+      .btn.call:hover {
+        background-color: #7a4a00;
+        color: white;
+      }
+      .btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(197, 153, 72, 0.18);
+        transform: translateY(-1px);
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .right {
+        width: 220px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        justify-content: center;
+      }
+      .qr {
+        width: 90px;
+        height: 90px;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 4px solid rgba(255, 255, 255, 0.5);
+        overflow: hidden;
+      }
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 720px) {
+        body {
+          padding: 0;
+        }
+        .card {
+          flex-direction: column;
+          border-radius: 0;
+          min-height: 100vh;
+          box-shadow: none;
+        }
+        .stripe {
+          width: 100%;
+          height: auto;
+          padding: 20px;
+          flex-direction: row;
+          justify-content: center;
+          gap: 12px;
+        }
+        .card-body {
+          padding: 20px;
+        }
+        .card-header {
+          flex-direction: column;
+          text-align: center;
+          gap: 16px;
+          margin-bottom: 20px;
+        }
+        /* stack buttons vertically on small screens */
+        .contacts,
+        .actions {
+          justify-content: center;
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .contacts .btn,
+        .actions .btn {
+          width: 100%;
+          justify-content: center;
+          padding: 14px 18px;
+          border-radius: 12px;
+        }
+        /* removed mobile 'show-details' button - replaced by download vCard button below */
+        /* Make the photo slightly larger for phones */
+        .photo {
+          width: 160px;
+          height: 160px;
+        }
+      }
+      /* tablet tweaks for iPad-like screens */
+      @media (min-width: 721px) and (max-width: 1024px) {
+        .card {
+          max-width: 760px;
+          border-radius: 18px;
+        }
+        .photo {
+          width: 140px;
+          height: 140px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="card">
+      <div class="stripe">
+        <!-- stripe area (visual) - details button removed as requested -->
+      </div>
+
+      <div class="card-body">
+        <div class="card-header">
+          <div class="photo">
+            <img src="./img/صورتي.jpg" alt="صورة شخصية" />
+          </div>
+          <div class="content">
+            <h1>أحمد البيه</h1>
+            <h2>مصمم واجهات أمامية • Front-End Developer</h2>
+            <p class="bio">
+              أصنع تجارب مستخدم جذابة وسريعة. تواصل معي لأي مشروع أو استشارة.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="contacts">
+            <a class="btn call" href="tel:‪+966504187428‬"
+              ><i class="fa-solid fa-phone"></i> اتصال</a
+            >
+
+            <a
+              class="btn whatsapp"
+              href="https://wa.me/966504187428?text=مرحبا"
+              target="_blank"
+              ><i class="fa-brands fa-whatsapp"></i> واتساب</a
+            >
+            <a
+              class="btn"
+              href="https://instagram.com/ahmed.alpeh"
+              target="_blank"
+              ><i class="fa-brands fa-instagram"></i> إنستغرام</a
+            >
+            <a
+              class="btn"
+              href="https://codesmith-twex.github.io/Ahmed-alpyh/"
+              target="_blank"
+              ><i class="fa-solid fa-globe"></i> الموقع</a
+            >
+          </div>
+          <div class="actions">
+            <a
+              class="btn"
+              href="./img/سيرة زاتيه احمد البيه محمود احمد.docx"
+              download
+            >
+              <i class="fa-solid fa-download"></i> تنزيل السيرة الزاتيه</a
+            >
+            <!-- download vCard button -->
+            <button class="btn" id="download-vcard" type="button">
+              <i class="fa-solid fa-address-card"></i> تحميل بيانات الكرت
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Generate and download a vCard (.vcf) from the card data
+      document.addEventListener("DOMContentLoaded", function () {
+        var btn = document.getElementById("download-vcard");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var fullName =
+            document.querySelector(".content h1")?.textContent.trim() || "";
+          var title =
+            document.querySelector(".content h2")?.textContent.trim() || "";
+          // try to extract phone from the call link
+          var phoneHref =
+            document.querySelector(".contacts .call")?.getAttribute("href") ||
+            "";
+          var phone = phoneHref.replace(/[^+0-9]/g, "");
+          var whatsapp =
+            document
+              .querySelector(".contacts .whatsapp")
+              ?.getAttribute("href") || "";
+          var instagram =
+            Array.from(document.querySelectorAll(".contacts a")).find((a) =>
+              a.href.includes("instagram")
+            )?.href || "";
+          var website =
+            Array.from(document.querySelectorAll(".contacts a")).find(
+              (a) =>
+                a.href.includes("http") &&
+                !a.href.includes("instagram") &&
+                !a.classList.contains("whatsapp")
+            )?.href || "";
+
+          var lines = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "FN:" + fullName,
+            "N:" + fullName + ";;;;",
+          ];
+          if (title) lines.push("TITLE:" + title);
+          if (phone) lines.push("TEL;TYPE=CELL:" + phone);
+          if (whatsapp) lines.push("X-WA:" + whatsapp);
+          if (instagram) lines.push("URL:" + instagram);
+          if (website) lines.push("URL:" + website);
+          lines.push("END:VCARD");
+
+          var vcard = lines.join("\r\n");
+          var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          var safeName = (fullName || "card").replace(/\s+/g, "_");
+          a.download = safeName + ".vcf";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+            a.remove();
+          }, 1000);
+        });
+      });
+    </script>
+  </body>
+</html>
